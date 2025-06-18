@@ -50,6 +50,10 @@ type Options struct {
 	// PromoteFunc is called when a reconciler is promoted for the given bucket
 	// The provided function must not block execution.
 	PromoteFunc func(bkt reconciler.Bucket)
+
+	// StatsReporter is used to report stats for the controller.
+	// If not set, the controller will automatically create an open-census based StatsReporter.
+	Reporter StatsReporter
 }
 
 // OptionsFn is a callback method signature that accepts an Impl and returns

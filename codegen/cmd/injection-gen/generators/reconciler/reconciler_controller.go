@@ -273,8 +273,7 @@ func NewImpl(ctx {{.contextContext|raw}}, r Interface{{if .hasClass}}, classValu
 			{{.zapString|raw}}({{.logkeyControllerKind|raw}}, "{{ printf "%s.%s" .group .type.Name.Name }}"),
 	)
 
-
-	impl := {{.controllerNewContext|raw}}(ctx, rec, {{ .controllerOptions|raw }}{WorkQueueName: ctrTypeName, Logger: logger})
+	controllerOptions := {{ .controllerOptions|raw }}{WorkQueueName: ctrTypeName, Logger: logger}
 	agentName := defaultControllerAgentName
 
 	// Pass impl to the options. Save any optional results.
@@ -303,9 +302,13 @@ func NewImpl(ctx {{.contextContext|raw}}, r Interface{{if .hasClass}}, classValu
 		if opts.PromoteFunc != nil {
 			promoteFunc = opts.PromoteFunc
 		}
+		if opts.Reporter != nil {
+			controllerOptions.Reporter = opts.Reporter
+		}
 	}
 
 	rec.Recorder = createRecorder(ctx, agentName)
+	impl := {{.controllerNewContext|raw}}(ctx, rec, controllerOptions)
 
 	return impl
 }
